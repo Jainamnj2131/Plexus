@@ -48,17 +48,30 @@ const deleteProduct = async (req, res) => {
 // @route   POST /api/products
 // @access  Private/Admin
 const createProduct = async (req, res) => {
+  const { name, price, description, image, brand, category, countInStock } =
+    req.body;
+
+  if (!name || !price || !description || !image || !brand || !category) {
+    res.status(400).json({ message: 'Please fill in all required fields' });
+    return;
+  }
+
+  const slug = name
+    .toLowerCase()
+    .replace(/[^\w ]+/g, '')
+    .replace(/ +/g, '-');
+
   const product = new Product({
-    name: 'Sample name',
-    slug: 'sample-slug-' + Date.now(),
-    price: 0,
+    name,
+    slug: `${slug}-${Date.now()}`,
+    price: Number(price),
     user: req.user._id,
-    image: '/images/sample.jpg',
-    brand: 'Sample brand',
-    category: 'Sample category',
-    countInStock: 0,
+    image,
+    brand,
+    category,
+    countInStock: Number(countInStock) || 0,
     numReviews: 0,
-    description: 'Sample description',
+    description,
   });
 
   const createdProduct = await product.save();
@@ -83,14 +96,15 @@ const updateProduct = async (req, res) => {
   const product = await Product.findById(req.params.id);
 
   if (product) {
-    product.name = name;
-    product.price = price;
-    product.description = description;
-    product.image = image;
-    product.brand = brand;
-    product.category = category;
-    product.countInStock = countInStock;
-    product.specifications = specifications;
+    product.name = name || product.name;
+    product.price = price !== undefined ? Number(price) : product.price;
+    product.description = description || product.description;
+    product.image = image || product.image;
+    product.brand = brand || product.brand;
+    product.category = category || product.category;
+    product.countInStock =
+      countInStock !== undefined ? Number(countInStock) : product.countInStock;
+    product.specifications = specifications || product.specifications;
 
     const updatedProduct = await product.save();
     res.json(updatedProduct);

@@ -11,18 +11,21 @@ const ProductsPage = () => {
   const [selectedCategories, setSelectedCategories] = useState([]);
   const [priceRange, setPriceRange] = useState(50000);
 
-  const mockProducts = [
-    { _id: '1', name: 'HD Dome Camera', slug: 'hd-dome-camera', price: 2500, image: 'https://images.unsplash.com/photo-1557597774-9d273605dfa9?auto=format&fit=crop&w=300', category: 'CCTV', countInStock: 10 },
-    { _id: '2', name: 'Digital Intercom', slug: 'digital-intercom', price: 4500, image: 'https://images.unsplash.com/photo-1587574293340-e0011c4e8ef9?auto=format&fit=crop&w=300', category: 'Intercom', countInStock: 5 },
-    { _id: '3', name: 'IP PBX System', slug: 'ip-pbx-system', price: 12000, image: 'https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=300', category: 'EPABX', countInStock: 0 },
-    { _id: '4', name: 'Biometric Reader', slug: 'biometric-reader', price: 8500, image: 'https://images.unsplash.com/photo-1558002038-1055907df827?auto=format&fit=crop&w=300', category: 'Security', countInStock: 8 },
-  ];
-
   useEffect(() => {
-    // In real app, fetch from API
-    setProducts(mockProducts);
-    setFilteredProducts(mockProducts);
-    setLoading(false);
+    const fetchProducts = async () => {
+      try {
+        setLoading(true);
+        const { data } = await axios.get('/api/products');
+        setProducts(data);
+        setFilteredProducts(data);
+        setLoading(false);
+        console.log('Fetched all products:', data);
+      } catch (err) {
+        console.error('Error fetching products:', err);
+        setLoading(false);
+      }
+    };
+    fetchProducts();
   }, []);
 
   useEffect(() => {

@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
+import axios from 'axios';
 import { useCart } from '../context/CartContext';
 import './productdetail.css';
 
@@ -7,74 +8,28 @@ const ProductDetailPage = () => {
   const { slug } = useParams();
   const navigate = useNavigate();
   const { addToCart } = useCart();
+  
+  const [product, setProduct] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
   const [qty, setQty] = useState(1);
   const [activeTab, setActiveTab] = useState('description');
+  const [quoteStatus, setQuoteStatus] = useState({ loading: false, success: false });
 
-  const mockProducts = [
-    { 
-      _id: '1', 
-      name: 'HD Dome Security Camera', 
-      slug: 'hd-dome-camera', 
-      price: 2500, 
-      image: 'https://images.unsplash.com/photo-1557597774-9d273605dfa9?auto=format&fit=crop&w=600', 
-      category: 'CCTV', 
-      countInStock: 10,
-      description: 'Professional HD Dome Camera with night vision and motion detection. Perfect for indoor security monitoring.',
-      specifications: [
-        { key: 'Resolution', value: '1080p Full HD' },
-        { key: 'Night Vision', value: 'Up to 30m' },
-        { key: 'Weatherproof', value: 'IP66' },
-      ],
-      reviews: [{ _id: '1', name: 'John Doe', rating: 5, comment: 'Great camera!' }]
-    },
-    { 
-      _id: '2', 
-      name: 'Digital Intercom System', 
-      slug: 'digital-intercom', 
-      price: 4500, 
-      image: 'https://images.unsplash.com/photo-1587574293340-e0011c4e8ef9?auto=format&fit=crop&w=600', 
-      category: 'Intercom', 
-      countInStock: 5,
-      description: 'Crystal clear audio and video intercom for secure entry management.',
-      specifications: [
-        { key: 'Display', value: '7 inch LCD' },
-        { key: 'Cabling', value: '2-Wire System' },
-      ],
-      reviews: []
-    },
-    { 
-      _id: '3', 
-      name: 'IP PBX System', 
-      slug: 'ip-pbx-system', 
-      price: 12000, 
-      image: 'https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=600', 
-      category: 'EPABX', 
-      countInStock: 0,
-      description: 'Scalable IP PBX system for medium to large business communications.',
-      specifications: [
-        { key: 'Users', value: 'Up to 100' },
-        { key: 'Protocols', value: 'SIP, H.323' },
-      ],
-      reviews: []
-    },
-    { 
-      _id: '4', 
-      name: 'Biometric Reader', 
-      slug: 'biometric-reader', 
-      price: 8500, 
-      image: 'https://images.unsplash.com/photo-1558002038-1055907df827?auto=format&fit=crop&w=600', 
-      category: 'Security', 
-      countInStock: 8,
-      description: 'Fast and secure biometric fingerprint reader for access control.',
-      specifications: [
-        { key: 'Sensor', value: 'Optical' },
-        { key: 'Capacity', value: '3000 Users' },
-      ],
-      reviews: []
-    },
-  ];
-
-  const product = mockProducts.find(p => p.slug === slug) || mockProducts[0];
+  useEffect(() => {
+    const fetchProduct = async () => {
+      try {
+        setLoading(true);
+        const { data } = await axios.get(`/api/products/${slug}`);
+        setProduct(data);
+        setLoading(false);
+      } catch (err) {
+        setError(err.response?.data?.message || err.message);
+        setLoading(false);
+      }
+    };
+    fetchProduct();
+  }, [slug]);
 
   const handleAddToCart = () => {
     addToCart(product, qty);
@@ -85,6 +40,22 @@ const ProductDetailPage = () => {
     addToCart(product, qty);
     navigate('/login?redirect=checkout');
   };
+
+  const handleRequestQuote = async () => {
+    try {
+      setQuoteStatus({ loading: true, success: false });
+      // In a real app, this might open a modal for more info
+      // For now, we'll send a quick inquiry if the user is logged in
+      // or redirect to contact page with product info
+      navigate(`/contact?product=${product.name}`);
+    } catch (err) {
+      setQuoteStatus({ loading: false, success: false });
+    }
+  };
+
+  if (loading) return <div className="container mt-3">Loading product...</div>;
+  if (error) return <div className="container mt-3 text-danger">Error: {error}</div>;
+  if (!product) return <div className="container mt-3">Product not found.</div>;
 
   return (
     <div className="product-detail-page">
@@ -115,7 +86,7 @@ const ProductDetailPage = () => {
               <i className="ri-star-fill"></i>
               <i className="ri-star-fill"></i>
               <i className="ri-star-line"></i>
-              <span>(1 Review)</span>
+              <span>(No Reviews yet)</span>
             </div>
 
             <div className="info-price">₹{product.price.toLocaleString()}</div>
@@ -172,8 +143,18 @@ const ProductDetailPage = () => {
             </div>
 
             <div className="extra-actions">
-              <button className="text-btn"><i className="ri-whatsapp-line"></i> Enquire on WhatsApp</button>
-              <button className="text-btn"><i className="ri-file-list-3-line"></i> Request Bulk Quote</button>
+              <a 
+                href={`https://wa.me/919876543210?text=Hi, I am interested in ${product.name}`} 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="text-btn"
+                style={{ textDecoration: 'none', color: 'inherit' }}
+              >
+                <i className="ri-whatsapp-line"></i> Enquire on WhatsApp
+              </a>
+              <button className="text-btn" onClick={handleRequestQuote}>
+                <i className="ri-file-list-3-line"></i> Request Bulk Quote
+              </button>
             </div>
           </div>
         </div>
@@ -188,34 +169,41 @@ const ProductDetailPage = () => {
             {activeTab === 'description' && (
               <div className="description-tab">
                 <p>{product.description}</p>
-                <p>Additional details about the product and its benefits for security and communication needs.</p>
               </div>
             )}
             {activeTab === 'specs' && (
               <div className="specs-tab">
-                <table className="specs-table">
-                  <tbody>
-                    {product.specifications.map((spec, i) => (
-                      <tr key={i}>
-                        <td>{spec.key}</td>
-                        <td>{spec.value}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
+                {product.specifications && product.specifications.length > 0 ? (
+                  <table className="specs-table">
+                    <tbody>
+                      {product.specifications.map((spec, i) => (
+                        <tr key={i}>
+                          <td>{spec.key}</td>
+                          <td>{spec.value}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                ) : (
+                  <p>No specifications provided.</p>
+                )}
               </div>
             )}
             {activeTab === 'reviews' && (
               <div className="reviews-tab">
-                {product.reviews.map((review) => (
-                  <div key={review._id} className="review-item">
-                    <strong>{review.name}</strong>
-                    <div className="review-rating">
-                      {[...Array(review.rating)].map((_, i) => <i key={i} className="ri-star-fill"></i>)}
+                {product.reviews && product.reviews.length > 0 ? (
+                  product.reviews.map((review) => (
+                    <div key={review._id} className="review-item">
+                      <strong>{review.name}</strong>
+                      <div className="review-rating">
+                        {[...Array(review.rating)].map((_, i) => <i key={i} className="ri-star-fill"></i>)}
+                      </div>
+                      <p>{review.comment}</p>
                     </div>
-                    <p>{review.comment}</p>
-                  </div>
-                ))}
+                  ))
+                ) : (
+                  <p>No reviews yet. Be the first to review!</p>
+                )}
               </div>
             )}
           </div>

@@ -1,14 +1,20 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap');
 
 :root {
   --primary-color: #00B4D8;
   --hover-color: #0077B6;
-  --bg-color: #FFFFFF;
-  --section-bg: #F8F9FA;
-  --text-color: #1A1A1A;
-  --border-color: #E5E5E5;
-  --border-radius: 8px;
+  --bg-color: #F4F7FB;
+  --card-bg: #FFFFFF;
+  --text-primary: #1A1A1A;
+  --text-secondary: #5F6B7A;
+  --border-color: #E2E8F0;
+  --border-radius-sm: 4px;
+  --border-radius-md: 6px;
+  --border-radius-lg: 8px;
   --max-width: 1200px;
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.04);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.05);
+  --transition: all 0.15s ease;
 }
 
 * {
@@ -19,15 +25,21 @@
 
 body {
   font-family: 'Inter', sans-serif;
-  color: var(--text-color);
+  color: var(--text-primary);
   background-color: var(--bg-color);
   line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Outfit', sans-serif;
+  color: var(--text-primary);
 }
 
 a {
   text-decoration: none;
   color: inherit;
-  transition: color 0.3s ease;
+  transition: var(--transition);
 }
 
 ul {
@@ -39,7 +51,23 @@ button {
   font-family: inherit;
   border: none;
   background: none;
-  transition: all 0.3s ease;
+  transition: var(--transition);
+}
+
+input, select, textarea {
+  font-family: inherit;
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-md);
+  padding: 10px 14px;
+  width: 100%;
+  transition: var(--transition);
+  background: white;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(0, 180, 216, 0.1);
 }
 
 img {
@@ -50,20 +78,23 @@ img {
 .container {
   max-width: var(--max-width);
   margin: 0 auto;
-  padding: 0 20px;
+  padding: 0 24px;
 }
 
 section {
-  padding: 80px 0;
+  padding: 60px 0;
 }
 
 .btn {
-  display: inline-block;
-  padding: 12px 24px;
-  border-radius: var(--border-radius);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 24px;
+  border-radius: var(--border-radius-md);
   font-weight: 500;
   text-align: center;
-  transition: background-color 0.3s ease;
+  transition: var(--transition);
+  gap: 8px;
 }
 
 .btn-primary {
@@ -73,39 +104,63 @@ section {
 
 .btn-primary:hover {
   background-color: var(--hover-color);
+  transform: translateY(-2px);
 }
 
 .btn-outline {
   border: 1px solid var(--border-color);
-  background-color: transparent;
-  color: var(--text-color);
+  background-color: white;
+  color: var(--text-primary);
 }
 
 .btn-outline:hover {
-  background-color: var(--section-bg);
+  background-color: #f8fafc;
+  border-color: var(--primary-color);
 }
 
 .section-title {
-  font-size: 2rem;
+  font-size: 2.25rem;
   font-weight: 700;
-  margin-bottom: 40px;
+  margin-bottom: 48px;
   text-align: center;
+  letter-spacing: -0.025em;
 }
 
 .card {
-  border: 0.5px solid var(--border-color);
-  border-radius: var(--border-radius);
-  background-color: white;
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-lg);
   overflow: hidden;
+  transition: var(--transition);
 }
 
-/* Helper Classes */
-.mt-1 { margin-top: 10px; }
-.mt-2 { margin-top: 20px; }
-.mb-1 { margin-bottom: 10px; }
-.mb-2 { margin-bottom: 20px; }
+.card:hover {
+  transform: translateY(-3px);
+  border-color: var(--primary-color);
+}
+
+/* Typography Helpers */
+.text-secondary { color: var(--text-secondary); }
+.text-center { text-align: center; }
+.text-danger { color: #ef4444; }
+.text-success { color: #10b981; }
+
+/* Layout Helpers */
+.mt-1 { margin-top: 12px; }
+.mt-2 { margin-top: 24px; }
+.mb-1 { margin-bottom: 12px; }
+.mb-2 { margin-bottom: 24px; }
 .flex { display: flex; }
 .flex-center { display: flex; align-items: center; justify-content: center; }
 .justify-between { justify-content: space-between; }
 .align-center { align-items: center; }
+.gap-1 { gap: 12px; }
+.gap-2 { gap: 24px; }
 .grid { display: grid; }
+.w-full { width: 100%; }
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 32px;
+}

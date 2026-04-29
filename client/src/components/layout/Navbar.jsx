@@ -1,5 +1,4 @@
-import React from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { useCart } from '../../context/CartContext';
 import { useAuth } from '../../context/AuthContext';
 import './navbar.css';
@@ -22,11 +21,11 @@ const Navbar = () => {
         </Link>
 
         <div className="navbar-links">
-          <Link to="/products">Products</Link>
-          <Link to="/about">About</Link>
-          <Link to="/alliances">Alliances</Link>
-          <Link to="/careers">Careers</Link>
-          <Link to="/contact">Contact</Link>
+          <NavLink to="/products" className={({ isActive }) => isActive ? 'active' : ''}>Products</NavLink>
+          <NavLink to="/about" className={({ isActive }) => isActive ? 'active' : ''}>About</NavLink>
+          <NavLink to="/alliances" className={({ isActive }) => isActive ? 'active' : ''}>Alliances</NavLink>
+          <NavLink to="/careers" className={({ isActive }) => isActive ? 'active' : ''}>Careers</NavLink>
+          <NavLink to="/contact" className={({ isActive }) => isActive ? 'active' : ''}>Contact</NavLink>
         </div>
 
         <div className="navbar-actions">
