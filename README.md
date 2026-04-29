@@ -59,11 +59,3 @@ npm run dev
 cd client
 npm run dev
 ```
-
-## 📍 Contact Info
-- **Headquarters**: 123, Telecom Tower, Mumbai, India
-- **Phone**: +91 98765 43210
-- **Email**: info@plexus.com
-
----
-Built with ❤️ for Plexus Telesolutions.
