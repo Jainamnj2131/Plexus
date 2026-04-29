@@ -2,7 +2,7 @@
 
 A premium, production-ready MERN stack application for Plexus Telesolutions, featuring a dynamic product catalog, integrated inquiry management, and a comprehensive administrative dashboard.
 
-## 🚀 Tech Stack
+##  Tech Stack
 
 - **Frontend**: React.js (Vite), Framer Motion (Animations), Vanilla CSS
 - **Backend**: Node.js, Express.js
@@ -10,22 +10,22 @@ A premium, production-ready MERN stack application for Plexus Telesolutions, fea
 - **Icons**: Remix Icon
 - **State Management**: React Context API
 
-## ✨ Key Features
+##  Key Features
 
-### 🛒 E-commerce Frontend
+###  E-commerce Frontend
 - **Dynamic Catalog**: Real-time product fetching from MongoDB.
 - **Product Details**: Professional gallery, specifications, and inquiry links.
 - **Shopping Cart**: Full persistent cart functionality.
 - **Live Inquiries**: Integrated "Request Quote" and WhatsApp enquiry features.
 - **Modern UI**: Glassmorphism navbar, smooth page transitions, and responsive design.
 
-### 🔐 Admin Management System
+###  Admin Management System
 - **Product CRUD**: Add, edit, and delete products with real-time updates.
 - **Order Tracking**: Monitor customer orders and update shipping/delivery statuses.
 - **Quote Management**: Track customer inquiries and lead generation.
 - **Protected Routes**: Secure administrative access.
 
-## 🛠️ Installation & Setup
+##  Installation & Setup
 
 ### 1. Clone the repository
 ```bash
